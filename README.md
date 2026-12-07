@@ -3,7 +3,7 @@
 > 👑 **Owners:** MARCO MALIK • WAQAR WRITES • MALIK ZIA
 > ⚡ **Powered by** MARCO MALIK • WAQAR WRITES • MALIK ZIA
 
-A full public WhatsApp bot platform where **unlimited users** can connect their own WhatsApp accounts independently. Built with `@whiskeysockets/baileys` v6, Express, and Socket.IO.
+A full public WhatsApp bot platform where **unlimited users** can connect their own WhatsApp accounts independently. Built with `@whiskeysockets/baileys` 7.1.0, Express, and Socket.IO.
 
 ---
 
@@ -16,6 +16,7 @@ A full public WhatsApp bot platform where **unlimited users** can connect their 
 - **Auto-reconnect** — sessions survive server restarts
 - **80+ commands** — full bot feature set preserved
 - **Professional web UI** — dark themed, mobile-friendly
+- **WhatsApp Channel controls** — two admin-managed links, per-account follow/reaction opt-in, and configurable post reactions
 
 ---
 
@@ -73,6 +74,13 @@ Open your browser at: `http://localhost:3000`
 - The website will show **"Connected Successfully!"**
 - Your bot is now active — you can close the browser tab
 - The bot keeps running on the server
+
+### WhatsApp Channel feature — account-owner opt-in
+The admin manages up to two WhatsApp Channel invite links in **`/admin` → Settings → WhatsApp Channel Setup**. Enabled links are applied to connected accounts only after that account's owner sends `.channel follow on` from the linked WhatsApp account. Channel-post reactions require separate consent with `.channel react on`. Use `.channel status` to check consent, and `.channel follow off` / `.channel react off` to stop future automatic actions. The bot does not display channel links in chat.
+
+Both enabled links are attempted for opted-in accounts, so a backup can remain available if the primary channel becomes unavailable. Replacing a link does not automatically unfollow the previous channel; the account owner can unfollow that channel in WhatsApp. Admin settings are applied to connected opted-in sessions in the background and are also checked again whenever sessions reconnect.
+
+Automatic reactions are limited to new posts delivered by WhatsApp while the account is connected, and repeated deliveries are deduplicated. This project uses the Baileys WhatsApp Web protocol library rather than the official WhatsApp Business Platform; WhatsApp can change or limit the protocol, and automated actions may carry account restrictions. Each account owner should choose whether to opt in.
 
 ---
 

@@ -86,6 +86,13 @@ button.run{background:#2e9e5b}
 #cmdTable td.mono{font-family:var(--mono);font-size:12px;word-break:break-all}
 .cmd-err{border:1px solid var(--danger);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;color:var(--danger);word-break:break-word}
 .cmd-err b{font-family:var(--mono)}
+.channel-card{max-width:720px;margin-bottom:22px}
+.channel-card label{display:block;margin:8px 0;color:var(--muted);font-size:13px}
+.channel-card .toggle-row{display:flex;align-items:center;gap:9px;padding:7px 0;color:var(--text)}
+.channel-card .toggle-row input{width:auto;margin:0;accent-color:var(--accent)}
+.channel-slot{border-top:1px solid var(--border);padding-top:8px;margin-top:8px}
+.channel-slot h3{font-size:15px;margin:8px 0}
+.channel-card .sub{line-height:1.5}
 @media (max-width:760px){.files-layout{flex-direction:column;height:auto}.tree-panel{width:100%;max-height:48vh}.editor-panel{min-height:60vh}.editor-head{flex-wrap:wrap;gap:8px}.topbar{flex-wrap:wrap}}
 
 /* Touch-friendly, safe-area-aware layout for iPhone and Android screens. */

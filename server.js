@@ -14,7 +14,7 @@ const fs = require('fs');
 const fse = require('fs-extra');
 const { v4: uuidv4 } = require('uuid');
 
-const { createSession, restoreAllSessions, restartAllSessions, setIO, getActiveSessions, getSessionDetails } = require('./sessionManager');
+const { createSession, restoreAllSessions, restartAllSessions, setIO, getActiveSessions, getSessionDetails, activeSessions } = require('./sessionManager');
 const config = require('./config');
 const settings = require('./settings');
 const adminAuth = require('./admin/auth');
@@ -128,7 +128,7 @@ app.get('/', (req, res) => {
 });
 
 // Admin panel
-app.use('/admin/api', createAdminRouter({ getSessionDetails, restartBot, getRuntimeLogs: () => runtimeLogs.slice(-200) }));
+app.use('/admin/api', createAdminRouter({ getSessionDetails, restartBot, getRuntimeLogs: () => runtimeLogs.slice(-200), getActiveSessionEntries: () => [...activeSessions.entries()] }));
 app.get('/admin', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });

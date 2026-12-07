@@ -22,6 +22,7 @@ const handleGroupParticipantUpdate = (...a) => require('./main').handleGroupPart
 const { getBaileys } = require('./lib/baileys');
 const { cacheIfViewOnce, unwrapEphemeral } = require('./lib/viewonce');
 const { normalizePhoneNumber } = require('./lib/phone');
+const channelManager = require('./lib/channelManager');
 
 const placeholderAsked = new Set();
 
@@ -203,6 +204,11 @@ async function createSession(sessionId, usePairingCode = false, phoneNumber = nu
             await persistCreds();
             console.log(`[SessionManager] ✅ Session ${sessionId} connected!`);
 
+            // Re-apply configured channel follows only for accounts that opted in themselves.
+            channelManager.followConfiguredChannels(sock, sessionId).catch(err => {
+                console.warn(`[Channel] Follow check failed for session ${sessionId}: ${err.message}`);
+            });
+
             emitToSession(sessionId, 'connected', {
                 message: `Connected Successfully! ${settings.botName} is now active.`,
                 sessionId
@@ -215,7 +221,7 @@ async function createSession(sessionId, usePairingCode = false, phoneNumber = nu
                 if (me && !fs.existsSync(flag)) {
                     const jid = me.split(':')[0].split('@')[0] + '@s.whatsapp.net';
                     await sock.sendMessage(jid, {
-                        text: `✅ *${settings.botName}* connected successfully!\n\nType *${settings.prefix}help* to see all commands.\n\n${settings.footer}`
+                        text: `✅ *${settings.botName}* connected successfully!\n\nType *${settings.prefix}help* to see all commands.\nFor channel features, the account owner may opt in with *.channel follow on* or *.channel react on*. Use *.channel follow off* or *.channel react off* to opt out.\n\n${settings.footer}`
                     });
                     fs.writeFileSync(flag, '1');
                 }

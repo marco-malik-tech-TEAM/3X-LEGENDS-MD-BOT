@@ -15,7 +15,7 @@ const CATEGORIES = [
     { icon: '👑', name: 'OWNER', cmds: [['owner'], ['sudo'], ['unsudo'], ['mode'], ['anticall'], ['cleartmp'], ['vv', 'reply to view-once']] },
     { icon: '🛡️', name: 'GROUP', cmds: [['kick'], ['ban'], ['unban'], ['promote'], ['demote'], ['mute'], ['unmute'], ['open'], ['close'], ['tagall'], ['tagnotadmin'], ['hidetag'], ['tag'], ['setpp'], ['resetlink'], ['groupinfo'], ['delete'], ['warn'], ['warnings']] },
     { icon: '🔒', name: 'PROTECTION', cmds: [['antilink'], ['antibadword'], ['antitag'], ['antidelete'], ['anticall'], ['welcome'], ['goodbye']] },
-    { icon: '🤖', name: 'AUTO', cmds: [['autostatus'], ['autoread'], ['autotyping'], ['areact'], ['chatbot'], ['pmblocker']] },
+    { icon: '🤖', name: 'AUTO', cmds: [['autostatus'], ['autoread'], ['autotyping'], ['areact'], ['channel', 'linked-account opt-in/status'], ['chatbot'], ['pmblocker']] },
     { icon: '📥', name: 'DOWNLOADER', cmds: [
         ['play', 'song name → audio'], ['song', 'song info'], ['video', 'name → video'],
         ['ytmp3', 'YouTube link → audio'], ['ytmp4', 'YouTube link → video'],

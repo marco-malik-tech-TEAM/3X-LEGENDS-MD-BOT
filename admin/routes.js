@@ -13,13 +13,14 @@ const auth = require('./auth');
 const config = require('../config');
 const plugins = require('../lib/pluginLoader');
 const { streamUpload } = require('../lib/uploader');
+const channelManager = require('../lib/channelManager');
 
 const ROOT = path.join(__dirname, '..');
 
 // Folders/files the editor will not touch — these hold live WhatsApp
 // session credentials or secrets; editing or deleting them by hand would
 // log every connected user out or expose the admin password hash.
-const PROTECTED = ['node_modules', '.git', 'sessions', 'data/admin.json', 'temp'];
+const PROTECTED = ['node_modules', '.git', 'sessions', 'data/admin.json', 'data/channelSettings.json', 'data/channelConsent.json', 'data/channelReactionState.json', 'temp'];
 
 function isProtected(relPath) {
     const norm = path.posix.normalize(String(relPath || '').replace(/\\/g, '/').replace(/^\/+/, '')).replace(/^\.\//, '');
@@ -88,7 +89,7 @@ function afterChange() {
     catch (e) { return { commands: 0, commandErrors: [{ file: '?', error: e.message }] }; }
 }
 
-function createAdminRouter({ getSessionDetails, restartBot, getRuntimeLogs = () => [] }) {
+function createAdminRouter({ getSessionDetails, restartBot, getRuntimeLogs = () => [], getActiveSessionEntries = () => [] }) {
     const router = express.Router();
     // Base64 adds roughly 33%; allow the configured 50 MB file size plus
     // transport overhead for uploads selected from a phone gallery.
@@ -112,6 +113,25 @@ function createAdminRouter({ getSessionDetails, restartBot, getRuntimeLogs = () 
         if (!newPassword || newPassword.length < 6) return res.status(400).json({ error: 'Password kam se kam 6 characters ka ho.' });
         auth.changePassword(newPassword);
         res.json({ ok: true });
+    });
+
+    // --- WhatsApp channel settings ---
+    router.get('/channel-settings', requireAuth, (req, res) => {
+        res.json({ settings: channelManager.getAdminSettings() });
+    });
+    router.post('/channel-settings', requireAuth, (req, res) => {
+        let value;
+        try { value = channelManager.saveAdminSettings(req.body || {}); }
+        catch (e) { return res.status(400).json({ error: e.message }); }
+        res.json({ ok: true, settings: value });
+        // Apply newly added/replaced channels to live sessions in the background.
+        // followConfiguredChannels enforces each session's own opt-in.
+        setImmediate(async () => {
+            for (const [sessionId, session] of getActiveSessionEntries()) {
+                try { await channelManager.followConfiguredChannels(session.sock, sessionId); }
+                catch (e) { console.warn(`[Channel] Admin settings apply failed for ${sessionId}: ${e.message}`); }
+            }
+        });
     });
 
     // --- Connected users ---

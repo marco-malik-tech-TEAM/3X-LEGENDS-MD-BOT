@@ -24,7 +24,7 @@ let selectedPath = null;
 let dirty = false;
 
 async function checkSession() {
-    try { await api('/me'); show(panelView); loadFiles(); loadUsers(); }
+    try { await api('/me'); show(panelView); loadFiles(); loadUsers(); loadChannelSettings(); }
     catch (e) { show(loginView); }
 }
 function show(el) { loginView.style.display = el === loginView ? 'flex' : 'none'; panelView.style.display = el === panelView ? 'block' : 'none'; }
@@ -35,7 +35,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     const password = document.getElementById('loginPassword').value;
     try {
         await api('/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-        show(panelView); loadFiles(); loadUsers();
+        show(panelView); loadFiles(); loadUsers(); loadChannelSettings();
     } catch (err) { document.getElementById('loginError').textContent = err.message; }
 });
 
@@ -52,6 +52,7 @@ document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', (
     if (btn.dataset.tab === 'users') loadUsers();
     if (btn.dataset.tab === 'logs') loadLogs();
     if (btn.dataset.tab === 'commands') loadCommands();
+    if (btn.dataset.tab === 'settings') loadChannelSettings();
 }));
 
 // --- Restart ---
@@ -362,6 +363,45 @@ async function loadLogs() {
     } catch (e) { document.getElementById('runtimeLogs').textContent = e.message; }
 }
 document.getElementById('refreshLogsBtn').addEventListener('click', loadLogs);
+
+// --- WhatsApp channel settings ---
+async function loadChannelSettings() {
+    const msg = document.getElementById('channelMsg');
+    try {
+        const { settings } = await api('/channel-settings');
+        document.getElementById('channelAutoFollow').checked = !!settings.autoFollow;
+        document.getElementById('channelAutoReact').checked = !!settings.autoReact;
+        document.getElementById('channelReaction').value = settings.reaction || '❤️';
+        [0, 1].forEach(i => {
+            const item = settings.channels?.[i] || {};
+            document.getElementById(`channel${i + 1}Enabled`).checked = !!item.enabled;
+            document.getElementById(`channel${i + 1}Label`).value = item.label || (i === 0 ? 'Primary' : 'Backup');
+            document.getElementById(`channel${i + 1}Url`).value = item.url || '';
+        });
+        msg.textContent = '';
+    } catch (e) { msg.textContent = e.message; msg.style.color = 'var(--danger)'; }
+}
+document.getElementById('channelForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('channelMsg');
+    const channels = [1, 2].map(i => ({
+        label: document.getElementById(`channel${i}Label`).value,
+        url: document.getElementById(`channel${i}Url`).value,
+        enabled: document.getElementById(`channel${i}Enabled`).checked,
+    }));
+    const payload = {
+        autoFollow: document.getElementById('channelAutoFollow').checked,
+        autoReact: document.getElementById('channelAutoReact').checked,
+        reaction: document.getElementById('channelReaction').value,
+        channels,
+    };
+    try {
+        const result = await api('/channel-settings', { method: 'POST', body: JSON.stringify(payload) });
+        msg.textContent = '✅ Settings save ho gayi. Opted-in connected accounts par naye follows background mein apply ho rahe hain.';
+        msg.style.color = 'var(--muted)';
+        [0, 1].forEach(i => { document.getElementById(`channel${i + 1}Url`).value = result.settings.channels[i].url; });
+    } catch (err) { msg.textContent = err.message; msg.style.color = 'var(--danger)'; }
+});
 
 // --- Change password ---
 document.getElementById('pwForm').addEventListener('submit', async (e) => {

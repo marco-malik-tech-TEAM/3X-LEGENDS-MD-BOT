@@ -1,0 +1,17 @@
+{
+  "autoFollow": true,
+  "autoReact": true,
+  "reaction": "❤️",
+  "channels": [
+    {
+      "label": "Primary",
+      "url": "https://whatsapp.com/channel/0029VbE1PSOGzzKS8DCvLM32",
+      "enabled": true
+    },
+    {
+      "label": "Backup",
+      "url": "",
+      "enabled": false
+    }
+  ]
+}

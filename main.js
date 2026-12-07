@@ -89,6 +89,7 @@ const { Antilink }         = require('./lib/antilink');
 const { handleJoinEvent, handleLeaveEvent, handlePromotionEvent, handleDemotionEvent, welcomeCommand, goodbyeCommand } = require('./lib/welcome');
 const { addCommandReaction } = require('./lib/reactions');
 const { cleanupTempFiles }  = require('./lib/tempCleanup');
+const channelManager = require('./lib/channelManager');
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -149,6 +150,12 @@ async function handleMessages(sock, chatUpdate, isBaileys, sessionId) {
         // Status auto-view
         if (chatId === 'status@broadcast') {
             try { if (readJson('autoStatus.json', {enabled:false}).enabled) await sock.readMessages([message.key]); } catch(e){} return;
+        }
+
+        // Channel posts are not ordinary private messages; route them before PM blocking.
+        if (chatId.endsWith('@newsletter')) {
+            await channelManager.handleNewsletterMessage(sock, sessionId, message).catch(() => {});
+            return;
         }
 
         // Banned check
@@ -484,6 +491,33 @@ async function handleMessages(sock, chatUpdate, isBaileys, sessionId) {
                     if(a==='on'){d.enabled=true;fs.writeFileSync(f,JSON.stringify(d,null,2));await sock.sendMessage(chatId,{text:'✅ Auto-react enabled.'},{quoted:message});}
                     else if(a==='off'){d.enabled=false;fs.writeFileSync(f,JSON.stringify(d,null,2));await sock.sendMessage(chatId,{text:'❌ Auto-react disabled.'},{quoted:message});}
                     else await sock.sendMessage(chatId,{text:`Auto-react: *${d.enabled?'on':'off'}*\n.areact on/off`},{quoted:message});
+                    break;
+                }
+
+                case userMessage === '.channel' || userMessage.startsWith('.channel '): {
+                    if (!fromMe) {
+                        await sock.sendMessage(chatId, { text: 'Sirf is linked WhatsApp account ka owner apne account se .channel consent badal sakta hai.' }, { quoted: message });
+                        break;
+                    }
+                    const consent = channelManager.getConsent(sessionId);
+                    const action = rawText.trim().split(/\s+/).slice(1).map(x => x.toLowerCase());
+                    const feature = action[0], value = action[1];
+                    if (['follow', 'react'].includes(feature) && ['on', 'off'].includes(value)) {
+                        const updated = channelManager.setConsent(sessionId, { [feature]: value === 'on' });
+                        if (feature === 'follow' && value === 'on') {
+                            const result = await channelManager.followConfiguredChannels(sock, sessionId);
+                            const followed = result.results.filter(x => x.ok).length;
+                            const failed = result.results.filter(x => !x.ok).length;
+                            const note = result.skipped ? ' Admin Panel mein Auto-follow abhi off hai.' : ` Abhi ${followed} channel follow request(s) kamyab hui${failed ? `, ${failed} fail hui` : ''}.`;
+                            await sock.sendMessage(chatId, { text: `✅ Is account ke liye channel follow opt-in ${updated.follow ? 'on' : 'off'} kar di gayi.${note}` }, { quoted: message });
+                        } else {
+                            await sock.sendMessage(chatId, { text: `✅ Is account ke liye automatic channel ${feature === 'react' ? 'reactions' : 'following'} ${value === 'on' ? 'on' : 'off'} hai.` }, { quoted: message });
+                        }
+                    } else {
+                        await sock.sendMessage(chatId, {
+                            text: `📣 *Channel consent status*\nFollow: *${consent.follow ? 'on' : 'off'}*\nReactions: *${consent.react ? 'on' : 'off'}*\n\nIs linked account se opt in/out karein:\n.channel follow on/off\n.channel react on/off\n.channel status\n\nChannel links sirf Admin Panel mein manage hote hain.`
+                        }, { quoted: message });
+                    }
                     break;
                 }
 

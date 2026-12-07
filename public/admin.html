@@ -121,6 +121,29 @@
       <button type="submit">Password Badlein</button>
       <div id="pwMsg" class="msg"></div>
     </form>
+    <h2>WhatsApp Channel Setup</h2>
+    <p class="sub">Links sirf Admin Panel mein nazar aayenge. Global switch on hone ke baad bhi koi linked account tab tak follow ya react nahin karega jab tak us account ka owner khud opt in na kare.</p>
+    <form id="channelForm" class="card channel-card">
+      <label class="toggle-row"><input type="checkbox" id="channelAutoFollow"> Global auto-follow (opted-in accounts only)</label>
+      <label class="toggle-row"><input type="checkbox" id="channelAutoReact"> Global channel-post reactions (opted-in accounts only)</label>
+      <label for="channelReaction">Reaction emoji</label>
+      <input type="text" id="channelReaction" maxlength="12" placeholder="❤️">
+      <div class="channel-slot">
+        <h3>Channel 1 — Primary</h3>
+        <label class="toggle-row"><input type="checkbox" id="channel1Enabled"> Use this channel</label>
+        <input type="text" id="channel1Label" maxlength="32" placeholder="Primary label">
+        <input type="url" id="channel1Url" placeholder="https://whatsapp.com/channel/..." inputmode="url">
+      </div>
+      <div class="channel-slot">
+        <h3>Channel 2 — Backup / replacement</h3>
+        <label class="toggle-row"><input type="checkbox" id="channel2Enabled"> Use this channel</label>
+        <input type="text" id="channel2Label" maxlength="32" placeholder="Backup label">
+        <input type="url" id="channel2Url" placeholder="https://whatsapp.com/channel/..." inputmode="url">
+      </div>
+      <p class="sub">Jitne enabled links honge, opted-in accounts un sab ko follow karne ki koshish karenge. Link replace karne ke baad purana follow apne aap remove nahin hoga; account owner WhatsApp mein usay manually unfollow kar sakta hai.</p>
+      <button type="submit">Save Channel Settings</button>
+      <div id="channelMsg" class="msg" aria-live="polite"></div>
+    </form>
   </section>
 </div>
 
