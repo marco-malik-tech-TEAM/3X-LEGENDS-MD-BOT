@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>3X LEGENDS MINI BOT — Connect WhatsApp</title>
+<meta name="theme-color" content="#0a0204">
+<link rel="icon" href="/logo.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="vignette"></div>
+
+<main class="wrap">
+    <div class="header-badge"><span class="dot"></span>Live system</div>
+
+    <section class="hero">
+        <div class="logo-ring">
+            <img src="/logo.jpg" alt="3X Legends Mini Bot" class="logo-img">
+        </div>
+        <h1 class="title">3X <span>LEGENDS</span></h1>
+        <p class="tag">MINI BOT &nbsp;•&nbsp; Powered by MARCO MALIK</p>
+    </section>
+
+    <section class="panel-main" id="mainCard">
+        <nav class="tabs">
+            <button class="tab active" id="tabQR" onclick="switchTab('qr')">QR Code</button>
+            <button class="tab" id="tabPair" onclick="switchTab('pair')">Pairing Code</button>
+            <span class="tab-bar"></span>
+        </nav>
+
+        <!-- QR -->
+        <div id="panelQR" class="pane">
+            <div class="qr-zone" id="qrZone">
+                <div class="qr-placeholder" id="qrPlaceholder">
+                    <div class="scan"></div>
+                    <p>Tap the button to generate a fresh QR</p>
+                </div>
+                <img id="qrImage" class="qr-img hidden" alt="QR Code">
+                <div class="qr-loader hidden" id="qrLoader">
+                    <div class="spinner"></div>
+                    <p id="statusText">Generating QR…</p>
+                </div>
+            </div>
+            <p class="hint">WhatsApp → Linked Devices → Link a Device → scan</p>
+            <button class="btn" id="btnQR" onclick="startQR()">Generate QR</button>
+        </div>
+
+        <!-- Pairing -->
+        <div id="panelPair" class="pane hidden">
+            <div class="pair-zone" id="pairZone">
+                <div class="pair-placeholder" id="pairPlaceholder">
+                    <p>Enter your number with country code</p>
+                </div>
+                <div class="pair-code-display hidden" id="pairCodeDisplay">
+                    <div class="pair-label">YOUR PAIRING CODE</div>
+                    <div class="pair-code" id="pairCode">--------</div>
+                    <button class="link-btn" id="copyPairCode" type="button" onclick="copyPairingCode()">Copy code</button>
+                    <div class="pair-sub">WhatsApp → Linked Devices → Link with phone number</div>
+                </div>
+            </div>
+            <input type="tel" id="phoneInput" placeholder="923001234567" maxlength="15" inputmode="numeric" autocomplete="tel" aria-label="Phone number with country code">
+            <p class="hint">Digits only — no + or spaces</p>
+            <button class="btn" id="btnPair" onclick="startPairing()">Generate Code</button>
+        </div>
+    </section>
+
+    <section class="panel-main success hidden" id="successCard">
+        <div class="check">✓</div>
+        <h2>Connected Successfully</h2>
+        <p>Your bot is live. You can close this tab.</p>
+        <p class="hint">Type <code>.menu</code> in any WhatsApp chat</p>
+        <button class="btn ghost" onclick="resetUI()">Connect another number</button>
+    </section>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <footer>
+        <p><b>MARCO MALIK</b> • <b>WAQAR WRITES</b> • <b>MALIK ZIA</b></p>
+        <p class="small">3X LEGENDS MINI BOT</p>
+    </footer>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="bg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

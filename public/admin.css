@@ -1,0 +1,89 @@
+:root{
+  --bg:#0f1115; --panel:#161922; --border:#272b36; --text:#e8e9ec; --muted:#8a8f9b;
+  --accent:#6c8cff; --danger:#ff5d6c; --mono:'Consolas','Monaco',monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f5f8; --panel:#ffffff; --border:#dde1ea; --text:#1b1d22; --muted:#5c6170; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,sans-serif}
+.screen{min-height:100vh}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:380px}
+#loginView{display:flex;align-items:center;justify-content:center}
+#loginForm h1{margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+input{width:100%;padding:10px 12px;margin-bottom:10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text)}
+button{padding:9px 14px;border:none;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+button.danger{background:var(--danger)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.error{color:var(--danger);font-size:13px;min-height:18px}
+.msg{font-size:13px;min-height:18px;margin-top:8px}
+
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--border);background:var(--panel)}
+.brand{font-weight:700}
+nav{display:flex;gap:6px;flex:1}
+.tab{background:transparent;color:var(--muted);font-weight:600}
+.tab.active{background:var(--border);color:var(--text)}
+.topbar-right{display:flex;gap:8px}
+.topbar-right button:not(.danger){background:var(--border);color:var(--text)}
+
+.tab-panel{display:none;padding:18px}
+.tab-panel.active{display:block}
+
+.files-layout{display:flex;gap:14px;height:calc(100vh - 110px)}
+.tree-panel{width:280px;border:1px solid var(--border);border-radius:10px;overflow:auto;background:var(--panel)}
+.tree-actions{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--border)}
+.tree-actions button{padding:7px 8px;font-size:12px}
+#tree{padding:6px}
+.search-box{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border)}
+.search-box input{margin:0;flex:1}
+.search-box button{padding:9px 12px}
+#searchResults{max-height:160px;overflow:auto;border-bottom:1px solid var(--border)}
+#searchResults .result{padding:6px 10px;font-size:12px;cursor:pointer;border-bottom:1px dashed var(--border)}
+#searchResults .result:hover{background:var(--border)}
+#searchResults .result .f{color:var(--accent);font-weight:600}
+#searchResults .result .snip{color:var(--muted);font-family:var(--mono)}
+.upload-label{background:var(--border);color:var(--text);padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px}
+.node{padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap;font-size:13px}
+.node:hover{background:var(--border)}
+.node.dir{font-weight:600}
+.node.protected{opacity:.45}
+.node.selected{background:var(--accent);color:#fff}
+.indent{padding-left:16px}
+
+.editor-panel{flex:1;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--panel)}
+.editor-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.editor-head>div{display:flex;align-items:center;gap:8px}
+.auto-restart{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:12px}
+#editor{flex:1;border:none;resize:none;padding:14px;background:transparent;color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.5}
+#editor:focus{outline:none}
+
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-weight:600}
+.logs-head{display:flex;align-items:center;justify-content:space-between}
+#runtimeLogs{height:calc(100vh - 170px);overflow:auto;background:#090b0f;border:1px solid var(--border);border-radius:10px;padding:14px;color:#b8f5c4;font:12px/1.5 var(--mono);white-space:pre-wrap}
+@media(max-width:800px){.topbar{flex-wrap:wrap}.topbar nav{order:3;flex-basis:100%;overflow:auto}.topbar-right{margin-left:auto}.files-layout{height:auto;min-height:calc(100vh - 180px);flex-direction:column}.tree-panel{width:100%;max-height:36vh}.editor-panel{min-height:58vh}.editor-head{align-items:flex-start;gap:8px;flex-direction:column}.editor-head>div{flex-wrap:wrap}.tab-panel{padding:10px}button{padding:8px 10px}.card{margin:12px}}
+
+.crumbs{padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.crumb{background:transparent;color:var(--accent);padding:2px 6px;font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{padding:7px 9px;font-size:12px;background:var(--border);color:var(--text)}
+.tools button.danger{background:var(--danger);color:#fff}
+.tools button.run{background:#22c55e;color:#04210f}
+.editor-head{flex-wrap:wrap;gap:8px}
+#editor{min-height:300px}
+
+/* upload progress + commands tab */
+.upload-info{padding:6px 10px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.upload-info b{color:var(--text);word-break:break-all}
+.progress{position:relative;height:22px;margin:6px 10px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.progress #uploadBar{height:100%;width:0;background:var(--accent);transition:width .15s}
+.progress #uploadText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text);text-shadow:0 0 3px var(--bg)}
+button.run{background:#2e9e5b}
+#cmdTable{width:100%;border-collapse:collapse;font-size:13px}
+#cmdTable th,#cmdTable td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+#cmdTable td.mono{font-family:var(--mono);font-size:12px;word-break:break-all}
+.cmd-err{border:1px solid var(--danger);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;color:var(--danger);word-break:break-word}
+.cmd-err b{font-family:var(--mono)}
+@media (max-width:760px){.files-layout{flex-direction:column;height:auto}.tree-panel{width:100%;max-height:48vh}.editor-panel{min-height:60vh}.editor-head{flex-wrap:wrap;gap:8px}.topbar{flex-wrap:wrap}}

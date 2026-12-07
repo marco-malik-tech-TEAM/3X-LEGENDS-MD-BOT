@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel — 3X LEGENDS MINI BOT</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div id="loginView" class="screen">
+  <form id="loginForm" class="card">
+    <h1>⚡ Admin Panel</h1>
+    <p class="sub">3X LEGENDS MINI BOT</p>
+    <input type="email" id="loginEmail" placeholder="Email" required autocomplete="username">
+    <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+    <button type="submit">Login</button>
+    <div id="loginError" class="error"></div>
+  </form>
+</div>
+
+<div id="panelView" class="screen" style="display:none">
+  <header class="topbar">
+    <div class="brand">⚡ Admin Panel</div>
+    <nav>
+      <button class="tab active" data-tab="files">📁 Files</button>
+      <button class="tab" data-tab="commands">🧩 Commands</button>
+      <button class="tab" data-tab="users">👥 Users</button>
+      <button class="tab" data-tab="logs">▣ Live Logs</button>
+      <button class="tab" data-tab="settings">⚙️ Settings</button>
+    </nav>
+    <div class="topbar-right">
+      <button id="restartBtn" class="danger">🔄 Restart Bot</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <section id="tab-files" class="tab-panel active">
+    <div class="files-layout">
+      <div class="tree-panel">
+        <div class="tree-actions">
+          <button id="newFileBtn">+ File</button>
+          <button id="newFolderBtn">+ Folder</button>
+          <button id="newCmdBtn" class="run">⚡ New Command</button>
+          <button id="uploadNewBtn">📤 Upload</button>
+          <button id="uploadFolderBtn">📂 Upload Folder</button>
+          <input type="file" id="uploadNewInput" multiple hidden>
+          <input type="file" id="uploadFolderInput" webkitdirectory directory multiple hidden>
+        </div>
+        <div id="uploadInfo" class="upload-info">Upload / new file yahin banegi: <b id="uploadTarget">/ (root)</b></div>
+        <div id="uploadProgress" class="progress" style="display:none"><div id="uploadBar"></div><span id="uploadText"></span></div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Error ka word/message search karein...">
+          <button id="searchBtn">🔎</button>
+        </div>
+        <div id="searchResults"></div>
+        <div id="crumbs" class="crumbs"></div>
+        <div id="tree"></div>
+      </div>
+      <div class="editor-panel">
+        <div class="editor-head">
+          <span id="currentFilePath">Koi file chuniye</span>
+          <div class="tools">
+            <button id="selAllBtn" type="button" disabled>☑ Select All</button>
+            <button id="copyBtn" type="button" disabled>📋 Copy</button>
+            <button id="pasteBtn" type="button" disabled>📥 Paste</button>
+            <button id="clearBtn" type="button" disabled class="danger">✖ Clear</button>
+          </div>
+          <div class="tools">
+            <label class="auto-restart"><input type="checkbox" id="autoRestart" checked> Save par auto-restart</label>
+            <button id="saveBtn" disabled>💾 Save</button>
+            <button id="runBtn" disabled class="run">▶ Run (Save + Restart)</button>
+            <label id="uploadLabel" class="upload-label" style="display:none">📤 Replace
+              <input type="file" id="uploadInput" hidden>
+            </label>
+            <button id="downloadBtn" type="button" disabled>⬇ Download</button>
+            <button id="deleteBtn" disabled class="danger">🗑 Delete</button>
+          </div>
+        </div>
+        <textarea id="editor" spellcheck="false" placeholder="File content yahan dikhega..."></textarea>
+        <div id="editorMsg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-commands" class="tab-panel">
+    <div class="logs-head"><h2>Custom Commands</h2><div class="tools"><button id="cmdReloadBtn">🔄 Rescan</button></div></div>
+    <p class="sub">Kisi bhi folder mein .js file daalein — command khud pehchani jaati hai, menu aur .settings mein khud aa jaati hai.</p>
+    <div id="cmdErrors"></div>
+    <table id="cmdTable">
+      <thead><tr><th>Command</th><th>Category</th><th>Description</th><th>File</th><th>On/Off</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tab-users" class="tab-panel">
+    <h2>Connected Users</h2>
+    <p id="userCount" class="sub"></p>
+    <table id="usersTable">
+      <thead><tr><th>#</th><th>Phone</th><th>Status</th><th>Connected Since</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="tab-logs" class="tab-panel">
+    <div class="logs-head"><h2>Live Runtime Logs</h2><button id="refreshLogsBtn">Refresh</button></div>
+    <pre id="runtimeLogs">Loading...</pre>
+  </section>
+
+  <section id="tab-settings" class="tab-panel">
+    <h2>Admin Account</h2>
+    <form id="pwForm" class="card">
+      <input type="password" id="newPassword" placeholder="New password (min 6 chars)" required minlength="6">
+      <button type="submit">Password Badlein</button>
+      <div id="pwMsg" class="msg"></div>
+    </form>
+  </section>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
