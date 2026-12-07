@@ -254,3 +254,18 @@ server {
 
 **3X LEGENDS MINI BOT** — Powered by **MARCO MALIK • WAQAR WRITES • MALIK ZIA**  
 Built on [@whiskeysockets/baileys](https://github.com/WhiskeySockets/Baileys)
+
+
+## 📱 Install on Android and iPhone
+
+The connect page (`/`) and Admin Panel (`/admin`) are installable web apps (PWA) that use the same dashboard on Android and iPhone. Serve the project over **HTTPS** (localhost is allowed for development), then:
+
+- **Android:** open the site in Chrome and choose **Install app** (or use the install prompt).
+- **iPhone/iPad:** open the site in Safari → **Share** → **Add to Home Screen**. The Admin Panel can be added separately while `/admin` is open.
+
+The dashboard still needs an internet connection and the bot server online to connect WhatsApp or use admin controls. PWA installation does not create an Android APK or an iOS IPA.
+
+### App downloads in WhatsApp
+
+- `.apk whatsapp` searches for and sends an Android APK as before.
+- `.apk ios instagram` returns an official Apple App Store search link for an iPhone/iPad app. iOS does not install Android APKs; App Store links are used instead of distributing unsigned IPA files.

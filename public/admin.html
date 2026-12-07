@@ -2,8 +2,13 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin Panel — 3X LEGENDS MINI BOT</title>
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3X Legends Admin">
+<link rel="manifest" href="/admin-manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -30,10 +35,12 @@
       <button class="tab" data-tab="settings">⚙️ Settings</button>
     </nav>
     <div class="topbar-right">
+      <button id="installAppBtn" type="button" hidden>Install app</button>
       <button id="restartBtn" class="danger">🔄 Restart Bot</button>
       <button id="logoutBtn">Logout</button>
     </div>
   </header>
+  <p id="installHelp" class="install-help" aria-live="polite" hidden></p>
 
   <section id="tab-files" class="tab-panel active">
     <div class="files-layout">
@@ -117,6 +124,7 @@
   </section>
 </div>
 
+<script src="pwa-install.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

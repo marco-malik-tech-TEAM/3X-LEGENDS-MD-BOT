@@ -74,5 +74,8 @@ code{color:var(--red2)}
 footer{margin-top:auto;padding-top:34px;text-align:center;font-size:12.5px;color:var(--mut)}
 footer b{color:#fff;font-weight:600}
 footer .small{margin-top:5px;font-size:11px;letter-spacing:.22em}
+.install-box{width:100%;max-width:420px;margin:8px auto 0;text-align:center;padding-bottom:env(safe-area-inset-bottom)}
+.install-box .btn{min-width:190px}
+.install-help{margin:10px auto 0;max-width:360px;color:var(--mut);font-size:12px;line-height:1.55}
 @media (max-width:380px){.title{font-size:28px}.pair-code{font-size:32px}.qr-img{width:220px;height:220px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

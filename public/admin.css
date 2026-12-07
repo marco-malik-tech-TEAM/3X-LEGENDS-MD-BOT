@@ -87,3 +87,9 @@ button.run{background:#2e9e5b}
 .cmd-err{border:1px solid var(--danger);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px;color:var(--danger);word-break:break-word}
 .cmd-err b{font-family:var(--mono)}
 @media (max-width:760px){.files-layout{flex-direction:column;height:auto}.tree-panel{width:100%;max-height:48vh}.editor-panel{min-height:60vh}.editor-head{flex-wrap:wrap;gap:8px}.topbar{flex-wrap:wrap}}
+
+/* Touch-friendly, safe-area-aware layout for iPhone and Android screens. */
+body{min-height:100vh;min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+.topbar{padding-top:max(12px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.install-help{margin:8px 14px;color:var(--muted);font-size:13px;line-height:1.5}
+@media(max-width:800px){.topbar nav{min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.topbar nav .tab{flex:0 0 auto;white-space:nowrap}.topbar-right{flex-wrap:wrap;justify-content:flex-end}.tab-panel{overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.files-layout{min-height:0}.tree-panel{max-height:40svh}.editor-panel{min-height:55svh}#editor{min-height:40svh;font-size:14px}}

@@ -8,10 +8,20 @@ const { getArgs } = require('../lib/dl');
 // handed to Baileys as a URL and streamed — it is never loaded into memory. Bigger files get a direct link.
 const MAX_BYTES = config.APK_MAX_BYTES || 2000 * 1024 * 1024;
 
-// .apk <app name>   — searches Aptoide's public store API
+// .apk <app name>       — searches Android APK listings
+// .apk ios <app name>   — returns an official Apple App Store search link
 async function apkCommand(sock, chatId, message) {
     const q = getArgs(message);
-    if (!q) return sock.sendMessage(chatId, { text: '❌ App ka naam likho.\nExample: .apk whatsapp' }, { quoted: message });
+    if (!q) return sock.sendMessage(chatId, { text: '❌ App ka naam likho.\nAndroid: .apk whatsapp\niPhone: .apk ios whatsapp' }, { quoted: message });
+    const iosMode = /^(?:ios|iphone|ipad)(?:\s+|$)/i.exec(q);
+    if (iosMode) {
+        const appName = q.slice(iosMode[0].length).trim();
+        if (!appName) return sock.sendMessage(chatId, { text: '❌ iPhone app ka naam likho.\nExample: .apk ios instagram' }, { quoted: message });
+        const appStoreUrl = new URL('https://apps.apple.com/search');
+        appStoreUrl.searchParams.set('term', appName);
+        const text = `🍎 *Apple App Store search*\n📱 App: ${appName}\n🔗 Official iPhone/iPad results:\n${appStoreUrl.toString()}\n\nℹ️ iPhone par Android APK install nahi hoti. App Store se compatible iOS app install karein.`;
+        return sock.sendMessage(chatId, { text }, { quoted: message });
+    }
     try {
         await sock.sendMessage(chatId, { react: { text: '🔍', key: message.key } });
         const r = await axios.get(`https://ws75.aptoide.com/api/7/apps/search?query=${encodeURIComponent(q)}&limit=1`, { timeout: 30000 });

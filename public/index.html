@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>3X LEGENDS MINI BOT — Connect WhatsApp</title>
 <meta name="theme-color" content="#0a0204">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3X Legends">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/logo.jpg">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +82,11 @@
 
     <div class="toast hidden" id="toast"></div>
 
+    <section class="install-box" aria-label="Install this bot dashboard">
+        <button class="btn ghost hidden" id="installAppBtn" type="button">Install app</button>
+        <p class="install-help" id="installHelp" aria-live="polite">Android: use your browser’s Install option. iPhone: open this page in Safari, tap Share, then Add to Home Screen.</p>
+    </section>
+
     <footer>
         <p><b>MARCO MALIK</b> • <b>WAQAR WRITES</b> • <b>MALIK ZIA</b></p>
         <p class="small">3X LEGENDS MINI BOT</p>
@@ -86,6 +95,7 @@
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="bg.js"></script>
+<script src="/pwa-install.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
